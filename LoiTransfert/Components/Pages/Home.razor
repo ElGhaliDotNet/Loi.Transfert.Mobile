@@ -1,0 +1,72 @@
+﻿@page "/"
+@using LoiTransfert.Models
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+@inject ILogger<Home> Logger
+@attribute [Authorize]
+<PageTitle>Home</PageTitle>
+
+
+<div class="">
+
+	<MudButton Variant="Variant.Filled" Color="Color.Primary" class="mb-2" StartIcon="@Icons.Material.Filled.IosShare" OnClick="OpenDialog">أرسال النصوص</MudButton>
+	<MudGrid>
+
+		<MudItem xs="12" md="3">
+
+			<MudCard Outlined="true">
+				<MudCardContent>
+					<MudRadioGroup @bind-Value="SelectedOption">
+						<MudRadio Value="@(projetLoi)" Color="Color.Primary">مشاريع القوانين</MudRadio>
+						<MudRadio Value="@(propositionLoi)" Color="Color.Primary">مقترحات القوانين</MudRadio>
+						<MudRadio Value="@(string.Empty)" Color="Color.Primary">ألغاء</MudRadio>
+					</MudRadioGroup>
+				</MudCardContent>
+			</MudCard>
+
+
+		</MudItem>
+		<MudItem xs="8">
+			<MudDataGrid T="Law" Loading="@isLoading"
+						 MultiSelection="true"
+						 Items="@FilteredLaws"
+						 SelectedItems="@_previousSelectedItems"
+						 SelectedItemsChanged="@SelectedItemsChanged"
+						 SortMode="SortMode.Multiple"
+						 QuickFilter="@_quickFilter"
+						 class="styled-datagrid"
+						 RowClick="@RowClicked"
+						 RowContextMenuClick="RowRightClicked">
+				<ToolBarContent>
+					<MudText Typo="Typo.h6">لائحة القوانين</MudText>
+					<MudSpacer />
+					<MudTextField @bind-Value="_searchString" Placeholder="بحث ..." Adornment="Adornment.Start" Immediate="true"
+								  AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
+				</ToolBarContent>
+				<Columns>
+					<SelectColumn T="Law" />
+					<PropertyColumn Property="@(x => x.Label)" SortBy="@_sortBy" Title="عنوان النص القانوني" />
+					<PropertyColumn Property="@(x => x.Number)" Title="رقم النص" Filterable="false" />
+					<PropertyColumn Property="@(x => x.Category)" Title="نوع النص" Filterable="false" />
+					<PropertyColumn Property="@(x => x.Year.ToString())" Title="السنة" />
+					<TemplateColumn>
+						<CellTemplate Context="context">
+							<MudButton Size="@Size.Small" StartIcon="@Icons.Material.Filled.FilePresent" Variant="@Variant.Filled" OnClick="@(() => OpenDialogLawContent(context.Item))" Color="@Color.Primary">محتوى النص</MudButton>
+						</CellTemplate>
+					</TemplateColumn>
+				</Columns>
+				<PagerContent>
+					<MudDataGridPager T="Law" PageSizeOptions="new int[] { 10, 15, 20, 50 }" RowsPerPageString="عدد الصفوف في كل صفحة" />
+				</PagerContent>
+			</MudDataGrid>
+		</MudItem>
+	</MudGrid>
+</div>
+
+<DialogSendLaw _visible="visible" VisibleChanged="CloseDialog" lawsWithPhases="lawWithPhaseDtos" AfterSubmitedLaw="AfterSendSuccess" />
+
+	<DialogLawContent _visible="visibleLawContent" VisibleChanged="CloseDialog" lawId="selectedId" phases="phasesDto" />
+
+
+@* <LoadingOverlay IsLoading="isLoading" />
+ *@

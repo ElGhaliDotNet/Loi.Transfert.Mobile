@@ -1,0 +1,72 @@
+﻿@page "/login"
+@using LoiTransfert.AuthState
+
+<style>
+    .mud-progress-circular {
+        display: inline-block;
+        position: relative;
+        color: #fff;
+    }
+</style>
+<MudContainer MaxWidth="MaxWidth.Small" Class="login-card-container">
+    <MudCard Class="login-card">
+        <MudCardContent Class="login-card-content">
+            <div class="login-header">
+                <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Large" Class="login-icon" />
+                <MudText Typo="Typo.h4" Class="login-title">صفحة تسجيل الدخول</MudText>
+            </div>
+
+            <MudForm @ref="_form" Class="login-form" @onsubmit="HandleLogin">
+                <MudTextField @bind-Value="_loginModel.Email"
+                              Label="البريد الإلكتروني"
+                              Variant="Variant.Outlined"
+                              InputType="InputType.Text"
+                              Required="true"
+                              RequiredError="المرجوا إدخال البريد الإلكتروني"
+                              Class="login-input"
+                              Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Filled.Email"
+                              For="@(() => _loginModel.Email)" />
+
+
+<div class="position-relative">
+                <MudTextField @bind-Value="_loginModel.Password"
+                              Label="كلمة المرور"
+                              Variant="Variant.Outlined"
+                              InputType="@passwordInputType"
+                              Required="true"
+                              RequiredError="المرجوا إدخال كلمة المرور"
+                              Class="login-input"
+                              For="@(() => _loginModel.Password)"
+                              Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Filled.Lock"
+                             />
+                    <MudIcon Icon="@passwordIcon" class="icon-lock" @onclick="TogglePasswordVisibility" />
+                </div>
+
+
+
+
+
+                <MudButton ButtonType="ButtonType.Submit"
+                           Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Large"
+                           FullWidth="true"
+                           Class="login-button"
+                           StartIcon="@Icons.Material.Filled.Login"
+                           Disabled="_isProcessing">
+                    @if (_isProcessing)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" />
+                        <span class="ml-2">جاري تسجيل الدخول ...</span>
+                    }
+                    else
+                    {
+                        <span>تسجيل الدخول</span>
+                    }
+                </MudButton>
+            </MudForm>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>

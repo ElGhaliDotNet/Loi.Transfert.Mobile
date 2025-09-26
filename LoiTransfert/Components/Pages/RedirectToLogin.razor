@@ -1,0 +1,12 @@
+﻿@code {
+    protected override void OnInitialized()
+    {
+        var uri = new Uri(_navigationManager.Uri);
+        var returnUrl = uri.GetComponents(UriComponents.PathAndQuery, UriFormat.Unescaped);
+
+        if (!uri.AbsolutePath.Equals("/login", StringComparison.OrdinalIgnoreCase))
+        {
+            _navigationManager.NavigateTo($"/login?returnUrl={returnUrl}", forceLoad: false);
+        }
+    }
+}

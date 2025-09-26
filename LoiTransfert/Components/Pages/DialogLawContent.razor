@@ -1,0 +1,152 @@
+﻿@using System.Threading.Tasks
+<MudDialog @bind-Visible="_visible" Options="_dialogOptions" style="height:100vh !important">
+	<TitleContent>
+		<MudText Typo="Typo.h6">
+			<MudIcon Icon="@Icons.Material.Filled.Balance" Class="mr-3" />
+			<span>محتوى النص القانوني</span>
+		</MudText>
+	</TitleContent>
+	<DialogContent>
+		<MudGrid>
+			<MudItem xs="12">
+				<MudSelect T="Guid" ValueChanged="OnPhaseChanged" Label="المرحلة" Variant="Variant.Outlined">
+					<MudSelectItem Value="@Guid.Empty">إختيار المرحلة</MudSelectItem>
+					@foreach (var phase in phases)
+					{
+						<MudSelectItem Value="@phase.PhaseId">@phase.PhaseName</MudSelectItem>
+					}
+				</MudSelect>
+			</MudItem>
+		</MudGrid>
+		<MudDivider />
+		@if (isLoading)
+		{
+			<MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="my-7" />
+		}
+		@if (nodes.Any())
+		{
+			<MudGrid>
+				<MudItem xs="5">
+
+
+
+					<MudTreeView Items="@nodes">
+						<ItemTemplate>
+							<MudTreeViewItem Value="@context.Value"
+											 Text="@context.Text"
+											 Items="@context.Children"
+											 @bind-Expanded="@context.Expanded"
+											 CanExpand="@context.Expandable"
+											 LoadingIconColor="Color.Info"
+											 
+											 SelectedChanged="@(() => OnNodeSelected(context.Value))" />
+						</ItemTemplate>
+					</MudTreeView>
+
+					@* 	<MudPaper Class="pa-4">
+						<MudTreeView T="NodeDto"
+									 Items="nodes"
+									 TextFunc="@((NodeDto node) => node.Label)"
+									 ChildrenFunc="@((NodeDto node) => node.Children)">
+						</MudTreeView>
+					</MudPaper> *@
+
+				</MudItem>
+				<MudItem xs="1">
+					<MudDivider Vertical="false" d FlexItem="true" />
+				</MudItem>
+				<MudItem xs="6">
+					<MudCard Outlined="true">
+						<MudCardContent>
+							<MudText>محتوى العقدة</MudText>
+							<MudDivider/>
+							<MudText Typo="Typo.body2">@((MarkupString)nodeContent)</MudText>
+						</MudCardContent>
+						<MudCardActions>
+							<MudButton Variant="Variant.Text" Color="Color.Primary">Learn more</MudButton>
+						</MudCardActions>
+					</MudCard>
+				</MudItem>
+			</MudGrid>
+		}
+	</DialogContent>
+	<DialogActions>
+		<MudButton Variant="Variant.Filled" Color="Color.Error" Size="Size.Large" OnClick="CloseDialog" Class="px-10" style="padding:10px" StartIcon="@Icons.Material.Filled.Close">
+			<span>
+				إخفاء
+			</span>
+		</MudButton>
+
+	</DialogActions>
+</MudDialog>
+
+
+@code {
+
+
+	[Parameter]
+	public bool _visible { get; set; }
+
+	[Parameter]
+	public EventCallback<bool> VisibleChanged { get; set; }
+
+	[Parameter]
+	public Guid lawId { get; set; }
+
+	[Parameter]
+	public List<PhaseDto> phases { get; set; }
+
+	private List<TreeItemData<NodeDto>> nodes = [];
+
+	private bool isLoading = false;
+	private string _searchPhrase;
+
+	private MudTreeView<string> _treeView;
+
+	private readonly DialogOptions _dialogOptions = new() { MaxWidth = MaxWidth.Large, FullWidth = true };
+
+	private async Task CloseDialog() => await VisibleChanged.InvokeAsync(false);
+
+	string nodeContent = string.Empty;
+	private async Task OnPhaseChanged(Guid value)
+	{
+		if (value != Guid.Empty)
+		{
+			isLoading = true;
+			Guid phaseId = value;
+
+			var data = (await _nodeService.GetRecursiveChildren(null!, lawId, phaseId, false)).ToList();
+			nodes = data.Select(node => ToTreeItemData(node)).ToList();
+			isLoading = false;
+		}
+	}
+
+	private Task<bool> MatchesName(TreeItemData<string> item)
+	{
+		if (string.IsNullOrEmpty(item.Text))
+		{
+			return Task.FromResult(false);
+		}
+
+		return Task.FromResult(item.Text.Contains(_searchPhrase, StringComparison.OrdinalIgnoreCase));
+	}
+
+	private MudBlazor.TreeItemData<NodeDto> ToTreeItemData(NodeDto node)
+	{
+		return new MudBlazor.TreeItemData<NodeDto>
+		{
+			Value = node,
+			Text = node.Label,
+			Expandable = node.Children.Any(),
+			Children = node.Children?.Select(ToTreeItemData).ToList() ?? new List<MudBlazor.TreeItemData<NodeDto>>()
+		};
+	}
+
+	private async Task OnNodeSelected(NodeDto? node)
+	{
+		if (node != null)
+		{
+			nodeContent = await _nodeService.GetNodeContent(node.Id);
+		}
+	}
+}

@@ -1,0 +1,67 @@
+﻿<MudDialog @bind-Visible="_visible" Options="_dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.Balance" Class="mr-3" /> النصوص القانونية
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudGrid>
+            @foreach (var law in lawsWithPhases)
+            {
+                <MudItem xs="6">
+                    <MudTextField Value="law.LawName" Label="عنوان النص القانوني" Variant="Variant.Outlined"></MudTextField>
+                </MudItem>
+                <MudItem xs="6">
+                    <MudSelect T="string" ValueChanged="OnPhaseChanged" Label="المرحلة" Variant="Variant.Outlined">
+                        <MudSelectItem Value="@string.Empty">إختيار المرحلة</MudSelectItem>
+                        @foreach (var phase in law.Phases)
+                        {
+                            <MudSelectItem Value="@($"{phase.PhaseId};{law.LawId}")">@phase.PhaseName</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                @if (lawNotHaseNodes.Contains(law.LawId))
+                {
+                    <MudItem xs="12">
+                        <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Dense="true" ContentAlignment="HorizontalAlignment.Right" Class="my-2">
+                            <span>@law.LawName - </span>
+                            <span>لايوجد محتوى لهذا النص المرجوا تغير المرحلة</span>
+                        </MudAlert>
+                    </MudItem>
+                }
+                @if (lawFieldToSend.Contains(law.LawId))
+                {
+                    <MudItem xs="12">
+                        <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Dense="true" ContentAlignment="HorizontalAlignment.Right" Class="my-2">
+                            <span>@law.LawName - </span>
+                            <span>خطأ في ارسال هذا القانون</span>
+                        </MudAlert>
+                    </MudItem>
+                }
+            }
+        </MudGrid>
+
+    </DialogContent>
+    <DialogActions>
+        <MudButton Variant="Variant.Filled" Color="Color.Error" OnClick="CloseDialog" Class="px-10" style="padding:10px" Disabled="startSend" StartIcon="@Icons.Material.Filled.Close">
+            <span>
+                إخفاء
+            </span>
+        </MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit" Class="px-10" Disabled="startSend">
+
+            @if (startSend)
+            {
+                <MudProgressCircular Indeterminate="true" Size="Size.Small" Class="ml-2" Color="Color.Default" />
+                <span>جاري الإرسال...</span>
+            }
+            else
+            {
+                <MudIcon Icon="@Icons.Material.Filled.Check" Class="ml-2" />
+                <span>إرسال النصوص القانونية</span>
+            }
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+

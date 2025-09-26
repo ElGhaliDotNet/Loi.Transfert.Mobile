@@ -1,0 +1,22 @@
+﻿@inherits LayoutComponentBase
+
+<MudRTLProvider RightToLeft="true">
+    <MudThemeProvider />
+    <MudPopoverProvider />
+    <MudDialogProvider />
+    <MudSnackbarProvider />
+    <MudLayout>
+
+        <AuthorizeView>
+            <Authorized>
+                <NavMenu />
+            </Authorized>
+        </AuthorizeView>
+
+        <MudMainContent>
+            <div class="container-fluid">
+                @Body
+            </div>
+        </MudMainContent>
+    </MudLayout>
+</MudRTLProvider>

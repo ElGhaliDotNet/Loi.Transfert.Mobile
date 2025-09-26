@@ -1,0 +1,326 @@
+﻿@page "/signing"
+@inject ISnackbar Snackbar
+<PageTitle>Login</PageTitle>
+
+<div class="login-container">
+    <MudContainer MaxWidth="MaxWidth.Small" Class="login-card-container">
+        <MudCard Class="login-card">
+            <MudCardContent Class="login-card-content">
+                <div class="login-header">
+                    <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Large" Class="login-icon" />
+                    <MudText Typo="Typo.h4" Class="login-title">Welcome Back</MudText>
+                    <MudText Typo="Typo.body1" Class="login-subtitle">Please sign in to your account</MudText>
+                </div>
+
+                <MudForm @ref="form" Class="login-form">
+                    <MudTextField @bind-Value="loginModel.Email"
+                                  Label="Email"
+                                  Variant="Variant.Outlined"
+                                  InputType="InputType.Email"
+                                  Required="true"
+                                  RequiredError="Email is required"
+                                  Class="login-input"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Email" />
+
+        <MudTextField @bind-Value="loginModel.Password"
+                                  Label="Password"
+                                  Variant="Variant.Outlined"
+                                  InputType="@passwordInputType"
+                                  Required="true"
+                                  RequiredError="Password is required"
+                                  Class="login-input"
+                                  Adornment="Adornment.End"
+                                  AdornmentIcon="@passwordIcon"
+                                  OnAdornmentClick="TogglePasswordVisibility"
+                                  AdornmentAriaLabel="Show Password">
+                        <ChildContent>
+                            <MudInputAdornment AdornmentIcon="@Icons.Material.Filled.Lock" Position="Adornment.Start" />
+                        </ChildContent>
+                    </MudTextField>
+
+
+           
+
+                    <MudButton ButtonType="ButtonType.Submit"
+                               Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               FullWidth="true"
+                               Class="login-button"
+                               StartIcon="@Icons.Material.Filled.Login"
+                               OnClick="HandleLogin"
+                               Disabled="isLoading">
+                        @if (isLoading)
+                        {
+                            <MudProgressCircular Size="Size.Small" Indeterminate="true" />
+                            <span class="ml-2">Signing in...</span>
+                        }
+                        else
+                        {
+                            <span>Sign In</span>
+                        }
+                    </MudButton>
+                </MudForm>
+
+            </MudCardContent>
+        </MudCard>
+    </MudContainer>
+</div>
+
+<style>
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+
+    .login-card-container {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .login-card {
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .login-card-content {
+        padding: 3rem 2rem;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .login-icon {
+        color: #667eea;
+        margin-bottom: 1rem;
+    }
+
+    .login-title {
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+    }
+
+    .login-subtitle {
+        color: #718096;
+        margin-bottom: 0;
+    }
+
+    .login-form {
+        margin-bottom: 2rem;
+    }
+
+    .login-input {
+        margin-bottom: 1.5rem;
+    }
+
+    .login-input .mud-input-outlined {
+        border-radius: 12px;
+    }
+
+    .login-input .mud-input-outlined:focus-within {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .login-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .forgot-password-link {
+        color: #667eea;
+        text-decoration: none;
+        font-size: 0.875rem;
+    }
+
+    .forgot-password-link:hover {
+        text-decoration: underline;
+    }
+
+    .login-button {
+        border-radius: 12px;
+        height: 48px;
+        font-weight: 600;
+        text-transform: none;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin-bottom: 1rem;
+    }
+
+    .login-button:hover {
+        background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .login-divider {
+        margin: 2rem 0;
+    }
+
+    .login-divider .mud-divider-content {
+        background: rgba(255, 255, 255, 0.95);
+        color: #718096;
+        padding: 0 1rem;
+    }
+
+    .social-login {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .social-button {
+        border-radius: 12px;
+        height: 48px;
+        font-weight: 500;
+        text-transform: none;
+        border: 2px solid #e2e8f0;
+    }
+
+    .social-button:hover {
+        background: #f7fafc;
+        border-color: #cbd5e0;
+        transform: translateY(-2px);
+    }
+
+    .google-button:hover {
+        border-color: #ea4335;
+        color: #ea4335;
+    }
+
+    .microsoft-button:hover {
+        border-color: #0078d4;
+        color: #0078d4;
+    }
+
+    .signup-link {
+        text-align: center;
+    }
+
+    .signup-link-text {
+        color: #667eea;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .signup-link-text:hover {
+        text-decoration: underline;
+    }
+
+
+ 
+
+    /* Custom scrollbar for better aesthetics */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #667eea;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #5a67d8;
+    }
+</style>
+
+@code {
+    private MudForm form;
+    private bool isLoading = false;
+    private bool isPasswordVisible = false;
+    private InputType passwordInputType = InputType.Password;
+    private string passwordIcon = Icons.Material.Filled.VisibilityOff;
+
+    private LoginModel loginModel = new LoginModel();
+
+    public class LoginModel
+    {
+        public string Email { get; set; } = "";
+        public string Password { get; set; } = "";
+        public bool RememberMe { get; set; } = false;
+    }
+
+    private void TogglePasswordVisibility()
+    {
+        if (isPasswordVisible)
+        {
+            isPasswordVisible = false;
+            passwordInputType = InputType.Password;
+            passwordIcon = Icons.Material.Filled.VisibilityOff;
+        }
+        else
+        {
+            isPasswordVisible = true;
+            passwordInputType = InputType.Text;
+            passwordIcon = Icons.Material.Filled.Visibility;
+        }
+    }
+
+    private async Task HandleLogin()
+    {
+        await form.Validate();
+        if (!form.IsValid) return;
+
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            // Simulate API call
+            await Task.Delay(2000);
+
+            // Here you would typically call your authentication service
+            // Example: await AuthService.LoginAsync(loginModel.Email, loginModel.Password, loginModel.RememberMe);
+
+            // For demo purposes, we'll simulate success
+            if (loginModel.Email == "demo@example.com" && loginModel.Password == "password")
+            {
+                Snackbar.Add("Login successful! Welcome back.", Severity.Success);
+                _navigationManager.NavigateTo("/dashboard");
+            }
+            else
+            {
+                Snackbar.Add("Invalid email or password. Try demo@example.com / password", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Login failed: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task HandleGoogleLogin()
+    {
+        Snackbar.Add("Google login integration would be implemented here", Severity.Info);
+        // Implement Google OAuth integration
+    }
+
+    private async Task HandleMicrosoftLogin()
+    {
+        Snackbar.Add("Microsoft login integration would be implemented here", Severity.Info);
+        // Implement Microsoft OAuth integration
+    }
+}

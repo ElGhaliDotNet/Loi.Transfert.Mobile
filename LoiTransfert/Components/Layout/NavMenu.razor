@@ -1,0 +1,19 @@
+﻿@using LoiTransfert.AuthState
+<MudAppBar Color="Color.Primary" Fixed="false">
+    <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" />
+    <MudSpacer />
+    <MudIconButton OnClick="BeginLogout" Icon="@Icons.Material.Filled.PowerSettingsNew" Color="Color.Inherit" />
+</MudAppBar>
+
+@code {
+
+    [Inject]
+    private AuthenticationStateProvider AuthStateProvider { get; set; } = default!;
+
+    private async Task BeginLogout()
+    {
+        var customAuthStateProvider = (CustomAuthProvider)AuthStateProvider;
+        await customAuthStateProvider.MakeUserLogout();
+        _navigationManager.NavigateTo("/login"); // توجيه المستخدم لصفحة الدخول
+    }
+}

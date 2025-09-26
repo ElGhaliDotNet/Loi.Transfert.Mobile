@@ -1,0 +1,130 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\PROJET_E_LOI\\LoiTransfert\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|d:\\projet_e_loi\\loitransfert\\loitransfert\\services\\inode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|solutionrelative:loitransfert\\services\\inode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|d:\\projet_e_loi\\loitransfert\\loitransfert\\components\\pages\\dialoglawcontent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|solutionrelative:loitransfert\\components\\pages\\dialoglawcontent.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|d:\\projet_e_loi\\loitransfert\\loitransfert\\components\\pages\\home.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|solutionrelative:loitransfert\\components\\pages\\home.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|d:\\projet_e_loi\\loitransfert\\loitransfert\\components\\pages\\dialogsendlaw.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|solutionrelative:loitransfert\\components\\pages\\dialogsendlaw.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|d:\\projet_e_loi\\loitransfert\\loitransfert\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|solutionrelative:loitransfert\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|d:\\projet_e_loi\\loitransfert\\loitransfert\\components\\pages\\dialogsendlaw.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CB4B9DC-87E8-4E05-B0EA-D6C710C883AA}|LoiTransfert\\LoiTransfert.csproj|solutionrelative:loitransfert\\components\\pages\\dialogsendlaw.razor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "INode.cs",
+              "DocumentMoniker": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Services\\INode.cs",
+              "RelativeDocumentMoniker": "LoiTransfert\\Services\\INode.cs",
+              "ToolTip": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Services\\INode.cs*",
+              "RelativeToolTip": "LoiTransfert\\Services\\INode.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T11:02:58.169Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DialogLawContent.razor",
+              "DocumentMoniker": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\DialogLawContent.razor",
+              "RelativeDocumentMoniker": "LoiTransfert\\Components\\Pages\\DialogLawContent.razor",
+              "ToolTip": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\DialogLawContent.razor",
+              "RelativeToolTip": "LoiTransfert\\Components\\Pages\\DialogLawContent.razor",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAAAHoAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T10:23:13.42Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Home.razor.cs",
+              "DocumentMoniker": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\Home.razor.cs",
+              "RelativeDocumentMoniker": "LoiTransfert\\Components\\Pages\\Home.razor.cs",
+              "ToolTip": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\Home.razor.cs",
+              "RelativeToolTip": "LoiTransfert\\Components\\Pages\\Home.razor.cs",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAqwG8AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T09:15:18.425Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DialogSendLaw.razor.cs",
+              "DocumentMoniker": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\DialogSendLaw.razor.cs",
+              "RelativeDocumentMoniker": "LoiTransfert\\Components\\Pages\\DialogSendLaw.razor.cs",
+              "ToolTip": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\DialogSendLaw.razor.cs",
+              "RelativeToolTip": "LoiTransfert\\Components\\Pages\\DialogSendLaw.razor.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAtwFYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-26T09:14:52.297Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DialogSendLaw.razor",
+              "DocumentMoniker": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\DialogSendLaw.razor",
+              "RelativeDocumentMoniker": "LoiTransfert\\Components\\Pages\\DialogSendLaw.razor",
+              "ToolTip": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\DialogSendLaw.razor",
+              "RelativeToolTip": "LoiTransfert\\Components\\Pages\\DialogSendLaw.razor",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAA4AAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T09:14:50.225Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Home.razor",
+              "DocumentMoniker": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "LoiTransfert\\Components\\Pages\\Home.razor",
+              "ToolTip": "D:\\PROJET_E_LOI\\LoiTransfert\\LoiTransfert\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "LoiTransfert\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-26T09:08:07.034Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
