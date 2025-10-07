@@ -1,6 +1,7 @@
 ﻿using LoiTransfert.Data;
 using LoiTransfert.Dtos;
 using LoiTransfert.Models;
+using LoiTransfert.Vms;
 using Microsoft.EntityFrameworkCore;
 using System.Text;
 
@@ -191,7 +192,7 @@ public class NodeService(ApplicationDbContext _db) : INode
                 query = query.Where(n => n.ParentNodeId == pnode.Id);
 
 
-       
+
 
             nodes = await query.OrderBy(n => n.Order).ToArrayAsync();
 
@@ -210,7 +211,7 @@ public class NodeService(ApplicationDbContext _db) : INode
                     Id = node.Id,
                     Label = IsPlf ? await GetNodeLabel(node) : string.IsNullOrWhiteSpace(node.Label) ? await GetNodeLabel(node) : node.Label,
                     Children = getChildren.ToList(),
-            
+
                 });
             }
             return nodesDtos.ToArray();
@@ -223,7 +224,55 @@ public class NodeService(ApplicationDbContext _db) : INode
 
     public async Task<string> GetNodeContent(Guid nodeId)
     {
-       var node = await _db.Nodes.FirstOrDefaultAsync(n => n.Id == nodeId);
+        var node = await _db.Nodes.FirstOrDefaultAsync(n => n.Id == nodeId);
         return node is not null ? node.Content : string.Empty;
+    }
+
+    public async Task<Guid> RetrieveNodeTypeId(string nodeType)
+    {
+        var typeNode = await _db.NodeTypes.FirstOrDefaultAsync(nt => nt.Label == nodeType);
+        return typeNode is not null ? typeNode.Id : Guid.Empty;
+    }
+
+    public async Task<Node> CreateNode(CreateNodeVm model)
+    {
+        Node node = await setNode(model);
+        node.Label = model.Label ?? string.Empty;
+        node.Number = model.Number;
+        node.Bis = model.Bis;
+        node.Status = "EDITABLE";
+        await _db.Nodes.AddAsync(node);
+        await _db.SaveChangesAsync();
+        return node;
+    }
+
+    private async Task<Node> setNode(CreateNodeVm model)
+    {
+        Node node = new();
+        if (model.Number == 0)
+        {
+            var type = await _db.NodeTypes.FirstOrDefaultAsync(l => l.Id == model.TypeId);
+            node.Label = type?.Label == "المادة" ? "مادة تمهيدية" : "باب تمهيدي";
+        }
+        else
+        {
+            node.Label = model.Label!;
+        }
+        node.TypeId = model.TypeId ?? Guid.Empty;
+        node.Content = model.Content!;
+        node.OriginalContent = model.OriginalContent!;
+        node.PresentationNote = model.PresentationNote ?? string.Empty;
+        node.Counter = 0;
+        node.PhaseLawId = model.PhaseLawId ?? Guid.Empty;
+        node.ParentNodeId = model.ParentNodeId;
+        node.LawId = model.LawId;
+        node.Checked = false;
+        node.Number = model.Number;
+        node.Bis = model.Bis;
+        node.IsDeleted = false;
+        node.CreatedBy = model.CreatedBy;
+        node.CreationDate = DateTime.Now;
+        node.Order = model.Order;
+        return node;
     }
 }

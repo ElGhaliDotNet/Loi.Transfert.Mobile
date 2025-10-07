@@ -1,0 +1,23 @@
+﻿@page "/sendalllaws"
+@using ClosedXML.Excel
+@using System.Xml.Linq
+@using System.Text.RegularExpressions
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" class="mb-2" StartIcon="@Icons.Material.Filled.IosShare" OnClick="ReadingExcelFileAsync">Click</MudButton>
+<MudButton Variant="Variant.Filled" Color="Color.Primary" class="mb-2" StartIcon="@Icons.Material.Filled.IosShare" OnClick="CreateLawNodesAsync">Create Law Nodes</MudButton>
+
+@foreach (var lawid in lawIds)
+{
+	<p>@lawid</p>
+}
+<br />
+@if (isLoading)
+{
+	<MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Large" Class="my-2" />
+}
+
+<h1>
+	@counter
+</h1>
+@((MarkupString)message)
+

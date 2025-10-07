@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
 using LoiTransfert.AuthState;
 using LoiTransfert.Components;
 using LoiTransfert.Data;
@@ -22,8 +23,10 @@ builder.Services.AddControllersWithViews()
 builder.Services.AddHttpClient("UriBase", httpClient => httpClient.BaseAddress = new Uri(builder.Configuration["UriBase"]!));
 builder.Services.AddScoped<INode, NodeService>();
 builder.Services.AddScoped<ISendLawService, SendLawService>();
+builder.Services.AddScoped<ILawService, LawService>();
+builder.Services.AddScoped<XmlConversionService>();
 
-
+builder.Services.AddHttpClient("ApiXml", httpClient => httpClient.BaseAddress = new Uri("http://192.168.1.78:8000/api/doc-to-xml/"));
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {

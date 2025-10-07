@@ -1,12 +1,12 @@
 ﻿@inherits LayoutComponentBase
-
+@using LoiTransfert.AuthState
 <MudRTLProvider RightToLeft="true">
-    <MudThemeProvider />
-    <MudPopoverProvider />
-    <MudDialogProvider />
-    <MudSnackbarProvider />
-    <MudLayout>
-
+	<MudThemeProvider />
+	<MudPopoverProvider />
+	<MudDialogProvider />
+	<MudSnackbarProvider />
+	@*     <MudLayout>
+  
         <AuthorizeView>
             <Authorized>
                 <NavMenu />
@@ -18,5 +18,45 @@
                 @Body
             </div>
         </MudMainContent>
-    </MudLayout>
+    </MudLayout> *@
+	<MudLayout>
+		<AuthorizeView>
+			<Authorized>
+				<MudAppBar Elevation="1">
+					<MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" />
+					<MudText Typo="Typo.h5" Class="ml-3"></MudText>
+					<MudSpacer />
+					<MudIconButton Icon="@Icons.Material.Filled.PowerSettingsNew" Color="Color.Inherit" Edge="Edge.End" OnClick="BeginLogout" />
+				</MudAppBar>
+
+				<MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="2">
+					<NavMenu/>
+				</MudDrawer>
+			</Authorized>
+		</AuthorizeView>
+		<MudMainContent >
+			<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Style="margin-top:60px;height:90vh;overflow:auto">
+				@Body
+			</MudContainer>
+		</MudMainContent>
+	</MudLayout>
+
 </MudRTLProvider>
+@code {
+	bool _drawerOpen = true;
+	[Inject]
+	private AuthenticationStateProvider AuthStateProvider { get; set; } = default!;
+	void DrawerToggle()
+	{
+		_drawerOpen = !_drawerOpen;
+	}
+
+
+
+	private async Task BeginLogout()
+	{
+		var customAuthStateProvider = (CustomAuthProvider)AuthStateProvider;
+		await customAuthStateProvider.MakeUserLogout();
+		_navigationManager.NavigateTo("/login"); // توجيه المستخدم لصفحة الدخول
+	}
+}

@@ -18,10 +18,11 @@ public partial class Home
     private bool visible = false;
     private bool visibleLawContent = false;
     private bool isLoading = false;
-    public string SelectedOption { get; set; } = string.Empty;
-    private string projetLoi = "مشروع قانون";
-    private string propositionLoi = "مقترح قانون";
+    private bool visibleDialogCreateLaw = false;
+    public string filterCategory { get; set; } = string.Empty;
+    private string Existed = string.Empty;
 
+    private List<string> categories = [];
     private List<PhaseDto> phasesDto = [];
 
     private Guid selectedId;
@@ -53,11 +54,21 @@ public partial class Home
     protected override async Task OnInitializedAsync()
     {
         isLoading = true;
-        await Task.Delay(2000);
+
+
+        //laws = await _context.Laws
+        // .Include(l => l.PhaseLawIds)
+        // .ThenInclude(l => l.Phase)
+        // .Where(l => !l.IsDeleted).ToListAsync();
         laws = await _context.Laws
-         .Include(l => l.PhaseLawIds)
-         .ThenInclude(l => l.Phase)
-         .Where(l => !l.IsDeleted).ToListAsync();
+                .Include(l => l.PhaseLawIds)
+                .ThenInclude(l => l.Phase)
+                .Where(l => _context.Nodes.Any(n => n.LawId == l.Id))
+                .ToListAsync();
+
+
+        categories = laws.Select(l => l.Category).Distinct().ToList();
+
         isLoading = false;
     }
 
@@ -82,6 +93,8 @@ public partial class Home
         }
         _previousSelectedItems = new HashSet<Law>(currentSelectedItems);
     }
+
+    private void OpenDialogCreateLaw()=> visibleDialogCreateLaw=true;
 
     private void OpenDialog()
     {
@@ -131,6 +144,9 @@ public partial class Home
         _previousSelectedItems = new();
         visible = false;
         visibleLawContent = false;
+        visibleDialogCreateLaw=false;
+        selectedId =Guid.Empty;
+        phasesDto.Clear();
         StateHasChanged();
     }
 
@@ -143,15 +159,33 @@ public partial class Home
         Snackbar.Add("تمت عملية ارسال بنجاح", Severity.Success);
     }
 
+    private bool MatchesFilter(string filterValue, string propertyValue, bool isPartialMatch)
+    {
+        if (string.IsNullOrWhiteSpace(filterValue))
+            return true;
+
+        return isPartialMatch
+            ? propertyValue.Contains(filterValue)
+            : propertyValue.Equals(filterValue);
+    }
+
     private List<Law> FilterLaws()
     {
-        if (SelectedOption == string.Empty)
-        {
-            return laws.ToList();
-        }
-        var data = laws.Where(l => l.Category == SelectedOption).ToList();
-        return data;
+
+        IEnumerable<Law> query = laws;
+
+        if (!string.IsNullOrWhiteSpace(filterCategory))
+            query = query.Where(l => l.Category == filterCategory);
+
+        if (Existed == "Ok")
+            query = query.Where(l => l.IsTransfertMobile);
+        else if (Existed == "No")
+            query = query.Where(l => !l.IsTransfertMobile);
+
+        return query.ToList();
     }
+
+
 
     private IEnumerable<Law> FilteredLaws => FilterLaws();
 }

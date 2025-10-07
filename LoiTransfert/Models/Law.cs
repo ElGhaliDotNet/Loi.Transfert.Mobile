@@ -101,6 +101,9 @@ public partial class Law
 
     public int? IdEparlement { get; set; }
 
+    public bool IsTransfertMobile { get; set; }
+
+    public DateOnly? DateTransfertMobile { get; set; }
     public virtual Team? IdCommissionNavigation { get; set; }
 
     public virtual Team? IdEquipeNavigation { get; set; }

@@ -1,0 +1,134 @@
+﻿<MudDialog @bind-Visible="_visible" Options="_dialogOptions">
+	<TitleContent>
+		<MudText Typo="Typo.h6">
+			<MudIcon Icon="@Icons.Material.Filled.Add" Class="mr-3" />إضافة قانون جديد
+		</MudText>
+	</TitleContent>
+	<DialogContent>
+		<MudGrid>
+
+			<MudItem xs="12">
+				<MudTextField @bind-Value="Title" Label="عنوان النص القانوني" Variant="Variant.Outlined" />
+			</MudItem>
+
+			<MudItem xs="12" sm="6">
+				<MudTextField @bind-Value="Year" Label="السنة" Variant="Variant.Outlined" />
+			</MudItem>
+
+			<MudItem xs="12" sm="6">
+				<MudTextField @bind-Value="Number" Label="الرقم" Variant="Variant.Outlined" />
+			</MudItem>
+
+			<MudItem xs="12">
+				<MudSelect T="string" @bind-Value="Session" Variant="Variant.Outlined">
+					<MudSelectItem Value="@string.Empty">إختيار الدورة</MudSelectItem>
+				</MudSelect>
+			</MudItem>
+
+			<MudItem xs="12">
+				<MudSelect T="string" @bind-Value="Stage" Variant="Variant.Outlined">
+					<MudSelectItem Value="@string.Empty">إختيار المرحلة</MudSelectItem>
+				</MudSelect>
+			</MudItem>
+
+			<MudItem xs="12">
+				<MudSelect T="string" @bind-Value="LawType" Variant="Variant.Outlined">
+					<MudSelectItem Value="@string.Empty">نوع النص</MudSelectItem>
+				</MudSelect>
+			</MudItem>
+
+			<!-- ✅ حقل رفع الملف -->
+			<MudItem xs="6">
+				<div class="preview-file-input">
+					<div class="preview-container">
+						<input class="preview-file-control" id="formFileLg" type="file" accept="image/*">
+						<div class="preview-content">
+							<div class="preview-placeholder">
+								<svg class="preview-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+									<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+									<polyline points="14,2 14,8 20,8"></polyline>
+									<line x1="16" y1="13" x2="8" y2="13"></line>
+									<line x1="16" y1="17" x2="8" y2="17"></line>
+									<polyline points="10,9 9,9 8,9"></polyline>
+								</svg>
+								<span class="preview-text">إضغط هنا لتحميل ملف من نوع word</span>
+							</div>
+							<img class="preview-image" id="previewImage" style="display: none;">
+						</div>
+					</div>
+				</div>
+			</MudItem>
+
+			<MudItem xs="6">
+				<div class="preview-file-input">
+					<div class="preview-container">
+						<input class="preview-file-control" id="formFileLg" type="file" accept="image/*">
+						<div class="preview-content">
+							<div class="preview-placeholder">
+								<svg class="preview-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+									<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+									<polyline points="14,2 14,8 20,8"></polyline>
+									<line x1="16" y1="13" x2="8" y2="13"></line>
+									<line x1="16" y1="17" x2="8" y2="17"></line>
+									<polyline points="10,9 9,9 8,9"></polyline>
+								</svg>
+								<span class="preview-text">إضغط هنا لتحميل ملف من نوع xml</span>
+							</div>
+							<img class="preview-image" id="previewImage" style="display: none;">
+						</div>
+					</div>
+				</div>
+			</MudItem>
+
+		</MudGrid>
+
+	</DialogContent>
+	<DialogActions>
+		<MudButton Variant="Variant.Filled" Color="Color.Error" Class="px-10" style="padding:10px" StartIcon="@Icons.Material.Filled.Close" OnClick="CloseDialog">
+			<span>
+				إخفاء
+			</span>
+		</MudButton>
+		<MudButton Variant="Variant.Filled" Color="Color.Primary" Class="px-10">
+
+
+			<MudIcon Icon="@Icons.Material.Filled.Check" Class="ml-2" />
+			<span>حفظ</span>
+
+		</MudButton>
+	</DialogActions>
+</MudDialog>
+
+@code {
+
+	[Parameter]
+	public EventCallback<bool> VisibleChanged { get; set; }
+
+	[Parameter]
+	public bool _visible { get; set; }
+	private readonly DialogOptions _dialogOptions = new() { MaxWidth = MaxWidth.Medium, FullWidth = true };
+	string val = string.Empty;
+
+	private string Title = "";
+	private string Year = "";
+	private string Number = "";
+	private string Session = "";
+	private string Stage = "";
+	private string LawType = "";
+	private IBrowserFile? SelectedFile;
+
+	private async Task CloseDialog() => await VisibleChanged.InvokeAsync(false);
+
+	private async Task OnFileSelected(InputFileChangeEventArgs e)
+	{
+		SelectedFile = e.File;
+		var fileName = SelectedFile.Name;
+		var fileSize = SelectedFile.Size / 1024; // بالكيلوبايت
+		Console.WriteLine($"📄 تم اختيار الملف: {fileName} ({fileSize:N2} KB)");
+
+		// يمكنك هنا قراءة محتوى الملف أو رفعه إلى الخادم
+		// باستخدام Stream
+		using var stream = SelectedFile.OpenReadStream();
+		// ...
+	}
+}

@@ -262,7 +262,7 @@ public partial class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Node>(entity =>
         {
-            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Id).ValueGeneratedOnAdd();
             entity.Property(e => e.Bis).HasColumnName("bis");
             entity.Property(e => e.ChangedType).HasMaxLength(50);
             entity.Property(e => e.Nature)
@@ -360,7 +360,7 @@ public partial class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<PhaseLawId>(entity =>
         {
-            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Id).ValueGeneratedOnAdd();
             entity.Property(e => e.Statu).HasMaxLength(50);
 
             entity.HasOne(d => d.Law).WithMany(p => p.PhaseLawIds)

@@ -38,7 +38,6 @@
 											 @bind-Expanded="@context.Expanded"
 											 CanExpand="@context.Expandable"
 											 LoadingIconColor="Color.Info"
-											 
 											 SelectedChanged="@(() => OnNodeSelected(context.Value))" />
 						</ItemTemplate>
 					</MudTreeView>
@@ -55,18 +54,21 @@
 				<MudItem xs="1">
 					<MudDivider Vertical="false" d FlexItem="true" />
 				</MudItem>
-				<MudItem xs="6">
-					<MudCard Outlined="true">
-						<MudCardContent>
-							<MudText>محتوى العقدة</MudText>
-							<MudDivider/>
-							<MudText Typo="Typo.body2">@((MarkupString)nodeContent)</MudText>
-						</MudCardContent>
-						<MudCardActions>
+				@if (nodeContent != string.Empty)
+				{
+					<MudItem xs="6">
+						<MudCard Outlined="true">
+							<MudCardContent>
+								<MudText>محتوى العقدة</MudText>
+								<MudDivider />
+								<MudText Typo="Typo.body2">@((MarkupString)nodeContent)</MudText>
+							</MudCardContent>
+							@* 	<MudCardActions>
 							<MudButton Variant="Variant.Text" Color="Color.Primary">Learn more</MudButton>
-						</MudCardActions>
-					</MudCard>
-				</MudItem>
+						</MudCardActions> *@
+						</MudCard>
+					</MudItem>
+				}
 			</MudGrid>
 		}
 	</DialogContent>
@@ -106,15 +108,23 @@
 	private readonly DialogOptions _dialogOptions = new() { MaxWidth = MaxWidth.Large, FullWidth = true };
 
 	private async Task CloseDialog() => await VisibleChanged.InvokeAsync(false);
+	protected override void OnParametersSet()
+	{
+		if (lawId != Guid.Empty)
+		{
+			nodes.Clear();
+		}
+	}
 
 	string nodeContent = string.Empty;
 	private async Task OnPhaseChanged(Guid value)
 	{
 		if (value != Guid.Empty)
 		{
+
 			isLoading = true;
 			Guid phaseId = value;
-
+			nodeContent = string.Empty;
 			var data = (await _nodeService.GetRecursiveChildren(null!, lawId, phaseId, false)).ToList();
 			nodes = data.Select(node => ToTreeItemData(node)).ToList();
 			isLoading = false;

@@ -37,12 +37,8 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROJET_E_LOI/LoiTransfert/LoiTransfert/Components/Pages/Component.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb21wb25lbnQucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/PROJET_E_LOI/LoiTransfert/LoiTransfert/Components/Pages/Component1.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb21wb25lbnQxLnJhem9y
+[D:/PROJET_E_LOI/LoiTransfert/LoiTransfert/Components/Pages/CreateLawDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDcmVhdGVMYXdEaWFsb2cucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/PROJET_E_LOI/LoiTransfert/LoiTransfert/Components/Pages/DialogLawContent.razor]
@@ -71,6 +67,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/PROJET_E_LOI/LoiTransfert/LoiTransfert/Components/Pages/RedirectToLogin.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xSZWRpcmVjdFRvTG9naW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJET_E_LOI/LoiTransfert/LoiTransfert/Components/Pages/SendAllLaws.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTZW5kQWxsTGF3cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/PROJET_E_LOI/LoiTransfert/LoiTransfert/Components/Pages/Singing.razor]

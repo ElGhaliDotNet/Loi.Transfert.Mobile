@@ -1,5 +1,5 @@
 ﻿@using LoiTransfert.AuthState
-<MudAppBar Color="Color.Primary" Fixed="false">
+@* <MudAppBar Color="Color.Primary" Fixed="false">
     <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" />
     <MudSpacer />
     <MudIconButton OnClick="BeginLogout" Icon="@Icons.Material.Filled.PowerSettingsNew" Color="Color.Inherit" />
@@ -16,4 +16,12 @@
         await customAuthStateProvider.MakeUserLogout();
         _navigationManager.NavigateTo("/login"); // توجيه المستخدم لصفحة الدخول
     }
-}
+} *@
+
+
+<MudPaper  Elevation="0" Class="">
+    <MudNavMenu Color="Color.Primary" Bordered="true">
+        <MudNavLink Href="/" Icon="@Icons.Material.Filled.Dashboard">الرئيسية</MudNavLink>
+@*         <MudNavLink Href="/sendalllaws" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Balance">إدخال القوانين</MudNavLink>
+ *@    </MudNavMenu>
+</MudPaper>

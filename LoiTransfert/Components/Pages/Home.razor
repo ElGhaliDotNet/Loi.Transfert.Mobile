@@ -9,24 +9,29 @@
 
 <div class="">
 
-	<MudButton Variant="Variant.Filled" Color="Color.Primary" class="mb-2" StartIcon="@Icons.Material.Filled.IosShare" OnClick="OpenDialog">أرسال النصوص</MudButton>
+
 	<MudGrid>
-
-		<MudItem xs="12" md="3">
-
-			<MudCard Outlined="true">
-				<MudCardContent>
-					<MudRadioGroup @bind-Value="SelectedOption">
-						<MudRadio Value="@(projetLoi)" Color="Color.Primary">مشاريع القوانين</MudRadio>
-						<MudRadio Value="@(propositionLoi)" Color="Color.Primary">مقترحات القوانين</MudRadio>
-						<MudRadio Value="@(string.Empty)" Color="Color.Primary">ألغاء</MudRadio>
-					</MudRadioGroup>
-				</MudCardContent>
-			</MudCard>
-
-
+		<MudItem xs="12" md="12">
+			<MudButton Variant="Variant.Filled" Color="Color.Primary" class="mb-2" StartIcon="@Icons.Material.Filled.IosShare" OnClick="OpenDialog">أرسال النصوص</MudButton>
+			<MudButton Variant="Variant.Filled" Color="Color.Primary" class="mb-2" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenDialogCreateLaw">اضافة قانون جديد</MudButton>
 		</MudItem>
-		<MudItem xs="8">
+		<MudItem xs="3">
+			<MudSelect @bind-Value="filterCategory" Label="" Variant="Variant.Outlined">
+				<MudSelectItem Value="@string.Empty">إختيار نوع النص</MudSelectItem>
+				@foreach (var categorie in categories)
+				{
+					<MudSelectItem Value="@categorie">@categorie</MudSelectItem>
+				}
+			</MudSelect>
+
+			<MudSelect @bind-Value="Existed" Label="" Variant="Variant.Outlined" Class="mt-3">
+				<MudSelectItem Value="@string.Empty">جميع النصوص</MudSelectItem>
+				<MudSelectItem Value="@("Ok")">النصوص الموجودة في app mobile</MudSelectItem>
+				<MudSelectItem Value="@("No")">النصوص غير موجود في app mobile</MudSelectItem>
+
+			</MudSelect>
+		</MudItem>
+		<MudItem xs="9">
 			<MudDataGrid T="Law" Loading="@isLoading"
 						 MultiSelection="true"
 						 Items="@FilteredLaws"
@@ -47,9 +52,21 @@
 					<SelectColumn T="Law" />
 					<PropertyColumn Property="@(x => x.Label)" SortBy="@_sortBy" Title="عنوان النص القانوني" />
 					<PropertyColumn Property="@(x => x.Number)" Title="رقم النص" Filterable="false" />
+					<TemplateColumn Title="وضعية في App Mobile">
+						<CellTemplate Context="context">
+							@if (context.Item.IsTransfertMobile)
+							{
+								<MudIcon Icon="@Icons.Material.Filled.Check" Color="@Color.Success" Size="@Size.Large" />
+							}
+							else
+							{
+								<MudIcon Icon="@Icons.Material.Filled.Close" Color="@Color.Error" Size="@Size.Large" />
+							}
+						</CellTemplate>
+					</TemplateColumn>
 					<PropertyColumn Property="@(x => x.Category)" Title="نوع النص" Filterable="false" />
 					<PropertyColumn Property="@(x => x.Year.ToString())" Title="السنة" />
-					<TemplateColumn>
+					<TemplateColumn Title="إجراءات">
 						<CellTemplate Context="context">
 							<MudButton Size="@Size.Small" StartIcon="@Icons.Material.Filled.FilePresent" Variant="@Variant.Filled" OnClick="@(() => OpenDialogLawContent(context.Item))" Color="@Color.Primary">محتوى النص</MudButton>
 						</CellTemplate>
@@ -65,8 +82,8 @@
 
 <DialogSendLaw _visible="visible" VisibleChanged="CloseDialog" lawsWithPhases="lawWithPhaseDtos" AfterSubmitedLaw="AfterSendSuccess" />
 
-	<DialogLawContent _visible="visibleLawContent" VisibleChanged="CloseDialog" lawId="selectedId" phases="phasesDto" />
-
+<DialogLawContent _visible="visibleLawContent" VisibleChanged="CloseDialog" lawId="selectedId" phases="phasesDto" />
+<CreateLawDialog _visible="visibleDialogCreateLaw" VisibleChanged="CloseDialog" />
 
 @* <LoadingOverlay IsLoading="isLoading" />
  *@

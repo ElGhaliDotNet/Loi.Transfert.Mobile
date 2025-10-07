@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LoiTransfert")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b0d7ec14a5282351559af8356c920293ca8a89e9")]
 [assembly: System.Reflection.AssemblyProductAttribute("LoiTransfert")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LoiTransfert")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

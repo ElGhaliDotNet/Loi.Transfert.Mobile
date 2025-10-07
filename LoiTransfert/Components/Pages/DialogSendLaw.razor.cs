@@ -62,6 +62,10 @@ public partial class DialogSendLaw
                 {
                     lawFieldToSend.Add(law.lawId);
                 }
+                else
+                {
+                   await _lawService.UpdateLaw(law.lawId);
+                }
             }
         }
         startSend = false;
